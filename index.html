@@ -3,180 +3,402 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ماكرينا Macarina — ما تقولش مكرونة... قول ماكرينا</title>
-<meta name="description" content="نموذج موقع تجريبي لمطعم ماكرينا من واجهة: باستا إيطالية بلمسة عصرية، منيو كامل وطلب واتساب.">
+<meta name="description" content="ماكرينا: باستا إيطالية بلمسة عصرية. أطباق توقيع بمكوناتها، منيو كامل وطلب واتساب.">
 <style>
+:root{--ivory:#f3ead9;--cream:#faf5ea;--espresso:#241611;--espresso2:#170e0a;--olive:#556b2f;--olive-d:#3f5226;--burgundy:#6d1f2c;--terra:#b4552d;--gold:#b08d57;--ink:#2b1d14}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0c0d0e;color:#f5efe6;line-height:1.75;overflow-x:hidden}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#000c,transparent)}
-.brand{font-size:26px;font-weight:800}.brand b{color:#e63946}.brand i{color:#3ddc84;font-style:normal}
-nav{display:flex;gap:18px;font-size:14px}nav a{opacity:.85}
-.call{background:#e63946;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700}
-.stage{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:90px 16px 70px;transition:background 1s;overflow:hidden}
-.giant{position:absolute;top:13%;inset-inline:0;text-align:center;font-size:clamp(64px,17vw,190px);font-weight:900;line-height:1.15;color:#ffffff22;white-space:nowrap;pointer-events:none}
-.platter{position:relative;width:min(88vw,620px);aspect-ratio:1.55;margin-top:6vh}
-.platter:before{content:"";position:absolute;inset:12% -6%;background:#111;border:1px solid #ffffff33;border-radius:50%;box-shadow:0 40px 80px #000a}
-.plate{position:absolute;inset:0;margin:auto;width:62%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #16181a;box-shadow:0 30px 60px #000c;z-index:2}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+.latin{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#faf5ead9;backdrop-filter:blur(10px);border-bottom:1px solid #e2d5ba;color:var(--espresso)}
+.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:.02em}.brand b{color:#c0392b;font-weight:700}.brand i{color:#7fb069}
+nav{display:flex;gap:22px;font-size:15px}
+.call{border:1px solid #24161166;padding:7px 18px;border-radius:999px;font-weight:700}
+@media(max-width:700px){nav{display:none}}
+/* HERO */
+.hero{min-height:100svh;background:var(--ivory);display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;position:relative;overflow:hidden}
+.hero-copy{padding:16vh 6vw 8vh;display:flex;flex-direction:column;justify-content:center}
+.hero-copy .slogan{color:var(--burgundy);font-weight:700;font-size:clamp(17px,2.4vw,22px)}
+.hero h1{font-size:clamp(44px,6.2vw,88px);line-height:1.38;font-weight:900;color:var(--espresso)}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero-copy p{max-width:34em;font-size:clamp(16px,2vw,19px);margin:18px 0 28px;color:#4a382a}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 34px;border-radius:999px;font-weight:800;font-size:17px;transition:transform .16s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--espresso);color:var(--cream)}
+.btn-line{border:2px solid var(--espresso);color:var(--espresso)}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.hero-img:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px #24161166}
+.hero-badge{position:absolute;bottom:26px;inset-inline-start:26px;z-index:2;background:var(--cream);color:var(--espresso);padding:10px 20px;border-radius:4px;font-weight:800;box-shadow:0 18px 40px #0006}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-copy{padding:15vh 22px 34px}.hero-img{min-height:46svh}}
+.marquee{background:var(--olive-d);color:var(--ivory);overflow:hidden;padding:12px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:mq 30s linear infinite;font-size:19px;font-weight:700}
+.marquee-track span{margin:0 22px}.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes mq{to{transform:translateX(50%)}}
+/* STAGE */
+.stage-sec{background:radial-gradient(1100px 700px at 50% 30%,#3a2417,var(--espresso2) 72%);color:var(--cream);padding:90px 0 80px;position:relative;overflow:hidden}
+.stage-head{text-align:center;padding:0 20px}
+.stage-head h2{font-size:clamp(34px,6vw,58px);line-height:1.35;font-weight:900}
+.stage-head p{color:#d8c9ae;max-width:40em;margin:10px auto 0}
+.stage{position:relative;max-width:1180px;margin:54px auto 0;padding:0 18px;display:grid;grid-template-columns:210px 1fr 250px;gap:10px;align-items:center}
+.dish-list{display:flex;flex-direction:column;gap:4px}
+.dish-list button{text-align:start;padding:12px 14px;border-inline-start:3px solid #ffffff22;color:#cdbfa4;font-size:18px;font-weight:700;transition:color .25s,border-color .25s,transform .25s}
+.dish-list button small{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:14px;opacity:.75}
+.dish-list button.on{color:var(--cream);border-color:var(--gold);transform:translateX(-6px)}
+.scene{position:relative;aspect-ratio:1/1;max-height:640px;margin:auto;width:min(100%,640px);perspective:1100px}
+.giant{position:absolute;top:2%;inset-inline:0;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(54px,9vw,118px);line-height:1;color:transparent;-webkit-text-stroke:1px #f3ead94d;white-space:nowrap;pointer-events:none;z-index:0}
+.halo{position:absolute;inset:9%;border-radius:50%;border:1px solid #b08d5755;z-index:0}
+.halo2{inset:3%;border-color:#b08d5726;border-style:dashed}
+.plate-wrap{position:absolute;inset:16%;z-index:2;transform-style:preserve-3d}
+.plate{width:100%;height:100%;border-radius:50%;overflow:hidden;border:14px solid #f7f0df;box-shadow:0 50px 90px #000c,inset 0 0 0 2px #b08d5766;position:relative}
 .plate img{width:100%;height:100%;object-fit:cover}
-.side{position:absolute;top:22%;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid #16181a;opacity:.75;z-index:1}
-.side img{width:100%;height:100%;object-fit:cover}.side.r{inset-inline-start:-4%}.side.l{inset-inline-end:-4%}
-.chip{position:absolute;z-index:3;background:#000a;border:1px solid #ffffff44;padding:4px 12px;border-radius:999px;font-size:13px}
-.info{text-align:center;z-index:3;max-width:640px}
-.kicker{color:#ffd9a0;font-size:14px}.info h1{font-size:clamp(34px,8vw,58px);line-height:1.3}
-.info p{opacity:.9}.price{font-size:34px;font-weight:900;color:#fff}
-.order{display:inline-block;background:#fff;color:#111;font-weight:800;padding:12px 30px;border-radius:6px;margin-top:10px}
-.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;z-index:3}
-.arrow{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff66;background:#0006;color:#fff;font-size:20px}
-.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff55;padding:0}.dot.on{background:#fff;transform:scale(1.35)}
-.hint{font-size:13px;opacity:.75;margin-top:10px}
-section{padding:70px 18px;max-width:980px;margin:auto}
-h2{font-size:clamp(28px,6vw,42px);color:#ff5a66;border-bottom:2px solid #e63946;padding-bottom:10px;margin:34px 0 8px}
-.item{display:flex;justify-content:space-between;gap:16px;padding:16px 4px;border-bottom:1px dashed #ffffff2a;align-items:center}
-.item h3{font-size:20px}.item h3 span{color:#d8c9a3;font-size:15px;font-style:italic}
-.item p{opacity:.82;font-size:15px}.item .p{color:#ff5a66;font-weight:900;font-size:22px;white-space:nowrap;text-align:center}
-.item .p a{display:block;background:#25d366;color:#062b16;font-size:13px;padding:5px 14px;border-radius:999px;margin-top:6px;font-weight:800}
-.search{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #ffffff33;background:#16181a;color:#fff;font-size:17px;margin:18px 0}
-footer{text-align:center;padding:60px 18px;background:#08090a}
-footer img{width:min(320px,80vw);border-radius:14px}
-.wa{position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;background:#25d366;color:#062b16;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 12px 30px #000a}
-.note{font-size:13px;opacity:.65}
-@media(max-width:640px){nav{display:none}.giant{top:16%}.platter{margin-top:10vh}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head>
+.plate-shadow{position:absolute;inset:auto 8% -7%;height:12%;background:radial-gradient(ellipse,#000d,transparent 70%);filter:blur(6px);z-index:-1}
+.ing{position:absolute;z-index:3;width:21%;aspect-ratio:1;text-align:center;will-change:transform}
+.ing .medal{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--cream);box-shadow:0 22px 38px #000b}
+.ing img{width:100%;height:100%;object-fit:cover}
+.ing label{display:inline-block;margin-top:6px;background:#170e0acc;border:1px solid #b08d5777;color:var(--ivory);font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;white-space:nowrap}
+.dish-info{padding:10px 6px}
+.dish-info .num{color:var(--gold);font-weight:800}
+.dish-info h3{font-size:clamp(30px,4.4vw,44px);line-height:1.35;font-weight:900}
+.dish-info .latin-name{font-family:Georgia,serif;font-style:italic;color:#d8c9ae;font-size:20px}
+.dish-info p{color:#e6dcc4;margin:12px 0}
+.ing-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ing-list span{border:1px solid #b08d5788;color:var(--ivory);padding:3px 14px;border-radius:999px;font-size:14px}
+.dish-price{font-size:40px;font-weight:900;color:var(--gold)}
+.dish-price small{font-size:18px}
+.btn-gold{background:var(--gold);color:var(--espresso2);margin-top:12px;white-space:nowrap;padding:13px 24px;font-size:16px}
+.stage-nav{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.stage-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #b08d57;color:var(--cream);font-size:22px;transition:background .2s}
+.stage-nav button:hover{background:#b08d5733}
+@media(max-width:900px){
+ .stage{grid-template-columns:1fr}
+ .dish-list{flex-direction:row;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+ .dish-list button{white-space:nowrap;border-inline-start:0;border-bottom:3px solid #ffffff22}
+ .dish-list button.on{transform:none}
+ .dish-info{text-align:center}.ing-list{justify-content:center}
+ .ing label{font-size:11px;padding:1px 8px}
+}
+/* STORY */
+.story{background:var(--ivory);padding:100px 6vw}
+.story h2{font-size:clamp(32px,5.6vw,54px);line-height:1.35;font-weight:900;color:var(--espresso);max-width:16em}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:54px}
+.chapter-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.chapter-card h3{font-size:24px;margin:18px 0 6px;color:var(--burgundy)}
+.chapter-card p{color:#4a382a}
+@media(max-width:820px){.story-grid{grid-template-columns:1fr}.chapter-card img{aspect-ratio:16/10}}
+/* MENU */
+.menu{background:var(--cream);padding:100px 6vw 80px}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.menu-head h2{font-size:clamp(38px,7vw,72px);font-weight:900;line-height:1.3;color:var(--espresso)}
+.search{width:min(420px,100%);padding:15px 22px;border-radius:999px;border:2px solid #d8c9ae;background:#fff;font-size:17px;font-family:inherit}
+.search:focus{outline:2px solid var(--gold)}
+.chapter{margin-top:76px}
+.chapter-head{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:3px solid var(--espresso);padding-bottom:16px}
+.chapter-latin{font-family:Georgia,serif;font-style:italic;color:var(--terra);font-size:19px}
+.chapter-head h2{font-size:clamp(28px,5vw,46px);font-weight:900;line-height:1.35;color:var(--burgundy)}
+.chapter-head img{width:150px;height:96px;object-fit:cover;border-radius:6px}
+@media(max-width:640px){.chapter-head img{display:none}}
+.row{display:flex;justify-content:space-between;gap:22px;padding:24px 4px;border-bottom:1px solid #e2d5ba;align-items:center;transition:background .2s}
+.row:hover{background:#f7efdc}
+.row h3{font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--espresso)}
+.row h3 span{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--olive);font-size:.72em;margin-inline-start:8px}
+.row p{color:#5a4634;max-width:44em}
+.row-side{text-align:center;flex-shrink:0}
+.row-price{font-size:30px;font-weight:900;color:var(--terra)}
+.row-price small{font-size:15px}
+.row-order{display:inline-block;margin-top:6px;background:var(--olive-d);color:#fff;font-weight:800;padding:8px 20px;border-radius:999px;font-size:15px;transition:transform .16s}
+.row-order:active{transform:scale(.96)}
+.no-results{display:none;text-align:center;padding:50px;color:#5a4634;font-size:19px}
+.note{margin-top:60px;background:var(--ivory);border-inline-start:5px solid var(--gold);padding:22px 26px;color:#4a382a}
+/* FOOTER */
+footer{background:var(--espresso2);color:var(--cream);text-align:center;padding:90px 20px 70px}
+footer img{width:min(340px,82vw);margin:0 auto 26px;border-radius:8px}
+footer h2{font-size:clamp(28px,5vw,44px);font-weight:900}
+footer .slogan{color:var(--gold);font-size:20px;margin:8px 0 22px}
+footer a{font-weight:800}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:#1faa55;color:#fff;font-weight:900;padding:14px 26px;border-radius:999px;box-shadow:0 16px 36px #0007}
+.reveal{opacity:0;transform:translateY(36px)}
+.no-js .reveal,.reduced .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
-<header><div class="brand"><b>M</b>acar<i>i</i>na</div>
-<nav><a href="#menu">المنيو</a><a href="#chicken">الدجاج والأجبان</a><a href="#seafood">فواكه البحر</a><a href="#contact">تواصل</a></nav>
-<a class="call" href="tel:+218935885887">0935885887</a></header>
-<main class="stage" id="stage">
-<div class="giant" id="giant">ألفريدو</div>
-<div class="platter" id="platter">
- <div class="side r"><img id="prevImg" alt=""></div>
- <div class="side l"><img id="nextImg" alt=""></div>
- <div class="plate" id="plate"><img id="mainImg" src="assets/alfredo.jpg" alt="طبق باستا مميز من ماكرينا" fetchpriority="high"></div>
- <span class="chip" style="top:4%;inset-inline-start:6%" id="chip1">كريمة</span>
- <span class="chip" style="bottom:8%;inset-inline-end:4%" id="chip2">دجاج متبل</span>
- <span class="chip" style="top:38%;inset-inline-end:-2%" id="chip3">مشروم</span>
-</div>
-<div class="info">
- <div class="kicker" id="kicker">01 / 06 — عالم التوقيع</div>
- <h1 id="dishName">ألفريدو باستا</h1>
- <p id="dishDesc">مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.</p>
- <div class="price" id="dishPrice">50 د.ل</div>
- <a class="order" id="orderBtn" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
- <div class="controls">
-  <button class="arrow" id="prevBtn" aria-label="السابق">›</button>
-  <div class="dots" id="dots"></div>
-  <button class="arrow" id="nextBtn" aria-label="التالي">‹</button>
+<header>
+ <div class="brand" dir="ltr"><b>M</b>acar<i>i</i>na</div>
+ <nav><a href="#signature">أطباق التوقيع</a><a href="#story">حكايتنا</a><a href="#menu">المنيو</a><a href="#contact">تواصل</a></nav>
+ <a class="call" href="tel:+218935885887">0935885887</a>
+</header>
+
+<section class="hero">
+ <div class="hero-copy">
+  <div class="slogan">«ما تقولش مكرونة... قول ماكرينا»</div>
+  <h1>باستا إيطالية<br>حكايتها <em>مكوناتها</em></h1>
+  <p>نكهات إيطالية أصيلة بلمسة عصرية مبتكرة تليق بذوقكم. كل طبق عندنا له حكاية، وكل مكون له مكانه حول الطبق.</p>
+  <div class="hero-cta">
+   <a class="btn btn-dark" href="#signature">اكتشف أطباق التوقيع</a>
+   <a class="btn btn-line" href="#menu">المنيو الكامل</a>
+  </div>
  </div>
- <div class="hint">اسحب أو اضغط الأسهم لاستكشاف الأطباق الستة</div>
-</div>
-</main>
-<section id="menu">
-<h2>المنيو الكامل</h2>
-<p>ما تقولش مكرونة... قول ماكرينا. نكهات إيطالية أصيلة بلمسة عصرية مبتكرة تليق بذوقكم.</p>
-<input class="search" id="search" type="search" placeholder="ابحث عن طبق...">
-<div id="sections"></div>
-<p class="note">ملاحظة الجودة والطهي: جميع الوجبات تُطهى طازجة يوميًا وبأيدي أمهر الطهاة لضمان تجربة إيطالية لا تُنسى. صور الأطباق توضيحية.</p>
+ <div class="hero-img"><img id="heroImg" src="assets/hero.jpg" alt="باستا إيطالية من ماكرينا" fetchpriority="high">
+  <div class="hero-badge">تُطهى طازجة يوميًا</div></div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<section class="stage-sec" id="signature">
+ <div class="stage-head">
+  <h2>الطبق، ومكوناته حوله</h2>
+  <p>ستة أطباق توقيع من منيو ماكرينا الرسمي. اختر طبقًا وشاهد مكوناته الحقيقية تتجمع حوله كما تُقدَّم على المائدة.</p>
+ </div>
+ <div class="stage">
+  <div class="dish-list" id="dishList" role="tablist"></div>
+  <div class="scene" id="scene">
+   <div class="giant" id="giant" dir="ltr">Alfredo</div>
+   <div class="halo halo2"></div><div class="halo"></div>
+   <div class="plate-wrap" id="plateWrap"><div class="plate"><img id="plateImg" src="assets/alfredo.jpg" alt="ألفريدو باستا"></div><div class="plate-shadow"></div></div>
+   <div id="ings"></div>
+  </div>
+  <div class="dish-info" id="dishInfo">
+   <div class="num" id="dishNum">01 — 06</div>
+   <h3 id="dishName">ألفريدو باستا</h3>
+   <div class="latin-name" id="dishLatin" dir="ltr">Alfredo</div>
+   <p id="dishDesc"></p>
+   <div class="ing-list" id="ingList"></div>
+   <div class="dish-price" id="dishPrice"></div>
+   <a class="btn btn-gold" id="dishOrder" target="_blank" rel="noopener" href="#">اطلب هذا الطبق واتساب</a>
+  </div>
+ </div>
+ <div class="stage-nav">
+  <button id="prevBtn" aria-label="الطبق السابق">›</button>
+  <button id="nextBtn" aria-label="الطبق التالي">‹</button>
+ </div>
+</section>
+
+<section class="story" id="story">
+ <h2 class="reveal">من المطبخ إلى مائدتك، بلا اختصارات</h2>
+ <div class="story-grid">
+  <div class="chapter-card reveal"><img src="assets/story-1.jpg" alt="تحضير الباستا" loading="lazy">
+   <h3>تُطهى طازجة يوميًا</h3><p>جميع الوجبات تُطهى طازجة يوميًا وبأيدي أمهر الطهاة، كما تعد قائمتنا الرسمية.</p></div>
+  <div class="chapter-card reveal"><img src="assets/story-2.jpg" alt="مكونات إيطالية" loading="lazy">
+   <h3>مكونات تُسمّى باسمها</h3><p>كريمة وجبن وريحان ومشروم طبيعي وجمبري فريش. ما في الطبق مكتوب في المنيو، بلا مفاجآت.</p></div>
+  <div class="chapter-card reveal"><img src="assets/story-3.jpg" alt="مائدة إيطالية" loading="lazy">
+   <h3>ذوق ليبي، طريقة إيطالية</h3><p>من اللحم البقري الوطني بالأورنج صوص المدخن إلى النودلز الكوري الحار، المنيو يجمع العالمين.</p></div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="menu-head">
+  <h2>المنيو الكامل</h2>
+  <input class="search" id="search" type="search" placeholder="ابحث عن طبق أو مكون..." aria-label="بحث في المنيو">
+ </div>
+ <div id="chapters"><div class="chapter" id="chicken">
+      <div class="chapter-head"><div><div class="chapter-latin" dir="ltr">Pollo e Formaggio</div><h2>باستا الدجاج والأجبان</h2></div>
+      <img src="assets/alfredo.jpg" alt="باستا الدجاج والأجبان" loading="lazy"></div><article class="row" data-search="كريمي لينجويني Creamy Linguine مزيج كريمي مع مكرونة الفوتوتشيني، تُقدم مع شرائح الدجاج المقلي.">
+        <div class="row-main"><h3>كريمي لينجويني <span dir="ltr">Creamy Linguine</span></h3><p>مزيج كريمي مع مكرونة الفوتوتشيني، تُقدم مع شرائح الدجاج المقلي.</p></div>
+        <div class="row-side"><div class="row-price">51 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%B1%D9%8A%D9%85%D9%8A%20%D9%84%D9%8A%D9%86%D8%AC%D9%88%D9%8A%D9%86%D9%8A%20%2851%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="ألفريدو باستا Alfredo Pasta مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.">
+        <div class="row-main"><h3>ألفريدو باستا <span dir="ltr">Alfredo Pasta</span></h3><p>مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.</p></div>
+        <div class="row-side"><div class="row-price">50 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%84%D9%81%D8%B1%D9%8A%D8%AF%D9%88%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2850%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="نجرسكو Negresco خليط الدجاج المتبل مع صوص الكريمة والجبن بمكرونة الإسباغيتي، يُجمع بداخل الفرن.">
+        <div class="row-main"><h3>نجرسكو <span dir="ltr">Negresco</span></h3><p>خليط الدجاج المتبل مع صوص الكريمة والجبن بمكرونة الإسباغيتي، يُجمع بداخل الفرن.</p></div>
+        <div class="row-side"><div class="row-price">54 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%86%D8%AC%D8%B1%D8%B3%D9%83%D9%88%20%2854%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="باستا سموكي تشيكن Smoked Chicken مزيج بين قطع الدجاج المشوي والأورنج صوص المدخن بالجبن ومكرونة البيني.">
+        <div class="row-main"><h3>باستا سموكي تشيكن <span dir="ltr">Smoked Chicken</span></h3><p>مزيج بين قطع الدجاج المشوي والأورنج صوص المدخن بالجبن ومكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">50 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%D8%B3%D9%85%D9%88%D9%83%D9%8A%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%2850%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="ماك آند تشيز Mac &amp; Cheese مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة.">
+        <div class="row-main"><h3>ماك آند تشيز <span dir="ltr">Mac & Cheese</span></h3><p>مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة.</p></div>
+        <div class="row-side"><div class="row-price">57 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%A7%D9%83%20%D8%A2%D9%86%D8%AF%20%D8%AA%D8%B4%D9%8A%D8%B2%20%2857%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article></div><div class="chapter" id="meat">
+      <div class="chapter-head"><div><div class="chapter-latin" dir="ltr">Carne Italiana</div><h2>روائع اللحوم الإيطالية</h2></div>
+      <img src="assets/bolognese.jpg" alt="روائع اللحوم الإيطالية" loading="lazy"></div><article class="row" data-search="بولونيز باستا Bolognese صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي.">
+        <div class="row-main"><h3>بولونيز باستا <span dir="ltr">Bolognese</span></h3><p>صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي.</p></div>
+        <div class="row-side"><div class="row-price">45 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%84%D9%88%D9%86%D9%8A%D8%B2%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2845%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="لازانيا مفروم Meat Lasagna تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن.">
+        <div class="row-main"><h3>لازانيا مفروم <span dir="ltr">Meat Lasagna</span></h3><p>تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن.</p></div>
+        <div class="row-side"><div class="row-price">45 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D8%A7%D8%B2%D8%A7%D9%86%D9%8A%D8%A7%20%D9%85%D9%81%D8%B1%D9%88%D9%85%20%2845%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="باستا اللحم المدخن Smoked Beef مزيج بين الذوق الليبي والطريقة الإيطالية بين اللحم البقري الوطني والأورنج صوص المدخن بالجبن ومكرونة البيني.">
+        <div class="row-main"><h3>باستا اللحم المدخن <span dir="ltr">Smoked Beef</span></h3><p>مزيج بين الذوق الليبي والطريقة الإيطالية بين اللحم البقري الوطني والأورنج صوص المدخن بالجبن ومكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">64 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D8%AD%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D9%86%20%2864%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="باستا كرات اللحم Meatballs كرات اللحم المحشوة بجبن الموزاريلا مع مكرونة الإسباغيتي والريد صوص بطريقة عصرية.">
+        <div class="row-main"><h3>باستا كرات اللحم <span dir="ltr">Meatballs</span></h3><p>كرات اللحم المحشوة بجبن الموزاريلا مع مكرونة الإسباغيتي والريد صوص بطريقة عصرية.</p></div>
+        <div class="row-side"><div class="row-price">55 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%D9%83%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D8%AD%D9%85%20%2855%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="ببروني باستا Pepperoni شرائح الببروني مطهية مع الأورنج صوص والجبن ومكرونة البيني.">
+        <div class="row-main"><h3>ببروني باستا <span dir="ltr">Pepperoni</span></h3><p>شرائح الببروني مطهية مع الأورنج صوص والجبن ومكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">55 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A8%D8%B1%D9%88%D9%86%D9%8A%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2855%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="سوسيدج باستا Sausage قطع المرقاز والفلفل الألوان مع مزيج الأورنج صوص والجبن ومكرونة البيني.">
+        <div class="row-main"><h3>سوسيدج باستا <span dir="ltr">Sausage</span></h3><p>قطع المرقاز والفلفل الألوان مع مزيج الأورنج صوص والجبن ومكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">52 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%88%D8%B3%D9%8A%D8%AF%D8%AC%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2852%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article></div><div class="chapter" id="seafood">
+      <div class="chapter-head"><div><div class="chapter-latin" dir="ltr">Frutti di Mare</div><h2>فواكه البحر</h2></div>
+      <img src="assets/seafood.jpg" alt="فواكه البحر" loading="lazy"></div><article class="row" data-search="لازانيا سي فود Seafood Lasagna قطع فواكه البحر بداخل صوص الصلصة بتتبيلة خاصة مع شرائح اللازانيا وصوص الكريمي بالجبن بداخل الفرن.">
+        <div class="row-main"><h3>لازانيا سي فود <span dir="ltr">Seafood Lasagna</span></h3><p>قطع فواكه البحر بداخل صوص الصلصة بتتبيلة خاصة مع شرائح اللازانيا وصوص الكريمي بالجبن بداخل الفرن.</p></div>
+        <div class="row-side"><div class="row-price">70 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D8%A7%D8%B2%D8%A7%D9%86%D9%8A%D8%A7%20%D8%B3%D9%8A%20%D9%81%D9%88%D8%AF%20%2870%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="مكرونة فواكه البحر البيضاء White Seafood مزيج بين قطع فواكه البحر المتبلة والكريمة بالجبن مع مكرونة الإسباغيتي.">
+        <div class="row-main"><h3>مكرونة فواكه البحر البيضاء <span dir="ltr">White Seafood</span></h3><p>مزيج بين قطع فواكه البحر المتبلة والكريمة بالجبن مع مكرونة الإسباغيتي.</p></div>
+        <div class="row-side"><div class="row-price">62 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9%20%D9%81%D9%88%D8%A7%D9%83%D9%87%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1%20%2862%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="مكرونة فواكه البحر الحمراء Red Seafood مزيج بين قطع فواكه البحر المتبلة والريد صوص بالجبن مع مكرونة الإسباغيتي.">
+        <div class="row-main"><h3>مكرونة فواكه البحر الحمراء <span dir="ltr">Red Seafood</span></h3><p>مزيج بين قطع فواكه البحر المتبلة والريد صوص بالجبن مع مكرونة الإسباغيتي.</p></div>
+        <div class="row-side"><div class="row-price">54 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9%20%D9%81%D9%88%D8%A7%D9%83%D9%87%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D8%B1%D8%A7%D8%A1%20%2854%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="فواكه بحر مدخنة Smoked Seafood مزيج بين قطع فواكه البحر المتبلة بالأورنج صوص المدخن مع الجبن ومكرونة الإسباغيتي.">
+        <div class="row-main"><h3>فواكه بحر مدخنة <span dir="ltr">Smoked Seafood</span></h3><p>مزيج بين قطع فواكه البحر المتبلة بالأورنج صوص المدخن مع الجبن ومكرونة الإسباغيتي.</p></div>
+        <div class="row-side"><div class="row-price">65 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D9%88%D8%A7%D9%83%D9%87%20%D8%A8%D8%AD%D8%B1%20%D9%85%D8%AF%D8%AE%D9%86%D8%A9%20%2865%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="باستا شريمب سموكي Smoked Shrimp الأورنج صوص المدخن بداخله 6 قطع جمبري فريش والجبن ومكرونة الفوتوتشيني.">
+        <div class="row-main"><h3>باستا شريمب سموكي <span dir="ltr">Smoked Shrimp</span></h3><p>الأورنج صوص المدخن بداخله 6 قطع جمبري فريش والجبن ومكرونة الفوتوتشيني.</p></div>
+        <div class="row-side"><div class="row-price">64 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%D8%B4%D8%B1%D9%8A%D9%85%D8%A8%20%D8%B3%D9%85%D9%88%D9%83%D9%8A%20%2864%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="فولكانو ماري باستا Volcano Mare مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني.">
+        <div class="row-main"><h3>فولكانو ماري باستا <span dir="ltr">Volcano Mare</span></h3><p>مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني.</p></div>
+        <div class="row-side"><div class="row-price">88 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D9%88%D9%84%D9%83%D8%A7%D9%86%D9%88%20%D9%85%D8%A7%D8%B1%D9%8A%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2888%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="سمك فيليه باستا Fillet Mare شرائح سمك فيليه مع الثوم والزبدة وصوص الصلصة الخاصة مع مكرونة الإسباغيتي.">
+        <div class="row-main"><h3>سمك فيليه باستا <span dir="ltr">Fillet Mare</span></h3><p>شرائح سمك فيليه مع الثوم والزبدة وصوص الصلصة الخاصة مع مكرونة الإسباغيتي.</p></div>
+        <div class="row-side"><div class="row-price">55 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%85%D9%83%20%D9%81%D9%8A%D9%84%D9%8A%D9%87%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2855%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article></div><div class="chapter" id="spicy">
+      <div class="chapter-head"><div><div class="chapter-latin" dir="ltr">Speciale e Piccante</div><h2>الباستا المميزة والحارة</h2></div>
+      <img src="assets/pesto.jpg" alt="الباستا المميزة والحارة" loading="lazy"></div><article class="row" data-search="بيني أرابياتا باستا Penne Arrabbiata تسبيكة الصوص الأحمر مع قطع الفلفل الحار والزيتون، تأتي بمكرونة البيني.">
+        <div class="row-main"><h3>بيني أرابياتا باستا <span dir="ltr">Penne Arrabbiata</span></h3><p>تسبيكة الصوص الأحمر مع قطع الفلفل الحار والزيتون، تأتي بمكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">35 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D9%86%D9%8A%20%D8%A3%D8%B1%D8%A7%D8%A8%D9%8A%D8%A7%D8%AA%D8%A7%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2835%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="بيستو كريم باستا Pesto Cream صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني.">
+        <div class="row-main"><h3>بيستو كريم باستا <span dir="ltr">Pesto Cream</span></h3><p>صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني.</p></div>
+        <div class="row-side"><div class="row-price">58 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%20%2858%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article><article class="row" data-search="نودلز كوري Korean Noodles مكرونة النودلز الكورية والدجاج المتبل والفلفل الألوان مع الصوص الحار والسمسم.">
+        <div class="row-main"><h3>نودلز كوري <span dir="ltr">Korean Noodles</span></h3><p>مكرونة النودلز الكورية والدجاج المتبل والفلفل الألوان مع الصوص الحار والسمسم.</p></div>
+        <div class="row-side"><div class="row-price">35 <small>د.ل</small></div>
+        <a class="row-order" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%86%D9%88%D8%AF%D9%84%D8%B2%20%D9%83%D9%88%D8%B1%D9%8A%20%2835%20%D8%AF.%D9%84%29">اطلب واتساب</a></div></article></div></div>
+ <p class="no-results" id="noResults">لا توجد أطباق مطابقة لبحثك.</p>
+ <div class="note"><strong>ملاحظة الجودة والطهي:</strong> جميع الوجبات تُطهى طازجة يوميًا وبأيدي أمهر الطهاة لضمان تجربة إيطالية لا تُنسى. الأسعار والأوصاف من قائمة ماكرينا الرسمية، وصور الأطباق والمكونات توضيحية.</div>
+</section>
+
 <footer id="contact">
-<img src="assets/logo.jpg" alt="شعار ماكرينا" loading="lazy">
-<h2 style="border:0;color:#fff">يسعدنا دائمًا خدمتكم وزيارتكم</h2>
-<p>«ما تقولش مكرونة... قول ماكرينا»</p>
-<p><a href="tel:+218935885887">0935885887</a> · فيسبوك: macarina restaurant</p>
-<p class="note">نموذج تجريبي من واجهة WAJHA — الأسعار والمنيو من قائمة المطعم الرسمية المرسلة.</p>
+ <img src="assets/logo.jpg" alt="شعار ماكرينا" loading="lazy">
+ <h2>يسعدنا دائمًا خدمتكم وزيارتكم</h2>
+ <div class="slogan">«ما تقولش مكرونة... قول ماكرينا»</div>
+ <p><a href="tel:+218935885887">0935885887</a> · فيسبوك: macarina restaurant</p>
+ <p style="opacity:.65;margin-top:18px;font-size:14px">نموذج تجريبي من واجهة WAJHA</p>
 </footer>
-<a class="wa" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب ماكرينا</a>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب ماكرينا</a>
+
 <script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
 <script>
 const WA="218935885887";
-const dishes=[
-{name:"ألفريدو باستا",giant:"ألفريدو",desc:"مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.",price:50,img:"assets/alfredo.jpg",bg:"radial-gradient(circle at 50% 35%,#b33a2b,#5c1710 70%)",chips:["كريمة","دجاج متبل","مشروم"]},
-{name:"بولونيز باستا",giant:"بولونيز",desc:"صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي.",price:45,img:"assets/bolognese.jpg",bg:"radial-gradient(circle at 50% 35%,#8e1f3c,#3d0a1c 70%)",chips:["لحم مفروم","جبن","إسباغيتي"]},
-{name:"فولكانو ماري باستا",giant:"فولكانو",desc:"مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني.",price:88,img:"assets/seafood.jpg",bg:"radial-gradient(circle at 50% 35%,#274b5c,#0a1c26 70%)",chips:["سلمون","جمبري","أورنج صوص"]},
-{name:"بيستو كريم باستا",giant:"بيستو",desc:"صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني.",price:58,img:"assets/pesto.jpg",bg:"radial-gradient(circle at 50% 35%,#2e7d4f,#0f3520 70%)",chips:["ريحان","كريمة","بيني"]},
-{name:"لازانيا مفروم",giant:"لازانيا",desc:"تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن.",price:45,img:"assets/lasagna.jpg",bg:"radial-gradient(circle at 50% 35%,#c07a24,#573208 70%)",chips:["بولونيز","كريمة","جبن فرن"]},
-{name:"ماك آند تشيز",giant:"تشيز",desc:"مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة.",price:57,img:"assets/maccheese.jpg",bg:"radial-gradient(circle at 50% 35%,#d99a26,#6b4305 70%)",chips:["مكس أجبان","زبدة","دجاج مقلي"]}
-];
-const menu=[
-{id:"chicken",title:"باستا الدجاج والأجبان",items:[
-["كريمي لينجويني","Creamy Linguine",51,"مزيج كريمي مع مكرونة الفوتوتشيني، تُقدم مع شرائح الدجاج المقلي."],
-["ألفريدو باستا","Alfredo Pasta",50,"مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة."],
-["نجرسكو","Negresco",54,"خليط الدجاج المتبل مع صوص الكريمة والجبن بمكرونة الإسباغيتي، يُجمع بداخل الفرن."],
-["باستا سموكي تشيكن","Smoked Chicken",50,"مزيج بين قطع الدجاج المشوي والأورنج صوص المدخن بالجبن ومكرونة البيني."],
-["ماك آند تشيز","Mac & Cheese",57,"مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة."]]},
-{id:"meat",title:"روائع اللحوم الإيطالية",items:[
-["بولونيز باستا","Bolognese",45,"صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي."],
-["لازانيا مفروم","Meat Lasagna",45,"تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن."],
-["باستا اللحم المدخن","Smoked Beef",64,"مزيج بين الذوق الليبي والطريقة الإيطالية بين اللحم البقري الوطني والأورنج صوص المدخن بالجبن ومكرونة البيني."],
-["باستا كرات اللحم","Meatballs",55,"كرات اللحم المحشوة بجبن الموزاريلا مع مكرونة الإسباغيتي والريد صوص بطريقة عصرية."],
-["ببروني باستا","Pepperoni",55,"شرائح الببروني مطهية مع الأورنج صوص والجبن ومكرونة البيني."],
-["سوسيدج باستا","Sausage",52,"قطع المرقاز والفلفل الألوان مع مزيج الأورنج صوص والجبن ومكرونة البيني."]]},
-{id:"seafood",title:"فواكه البحر (Seafood)",items:[
-["لازانيا سي فود","Seafood Lasagna",70,"قطع فواكه البحر بداخل صوص الصلصة بتتبيلة خاصة مع شرائح اللازانيا وصوص الكريمي بالجبن بداخل الفرن."],
-["مكرونة فواكه البحر البيضاء","White Seafood",62,"مزيج بين قطع فواكه البحر المتبلة والكريمة بالجبن مع مكرونة الإسباغيتي."],
-["مكرونة فواكه البحر الحمراء","Red Seafood",54,"مزيج بين قطع فواكه البحر المتبلة والريد صوص بالجبن مع مكرونة الإسباغيتي."],
-["فواكه بحر مدخنة","Smoked Seafood",65,"مزيج بين قطع فواكه البحر المتبلة بالأورنج صوص المدخن مع الجبن ومكرونة الإسباغيتي."],
-["باستا شريمب سموكي","Smoked Shrimp",64,"الأورنج صوص المدخن بداخله 6 قطع جمبري فريش والجبن ومكرونة الفوتوتشيني."],
-["فولكانو ماري باستا","Volcano Mare",88,"مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني."],
-["سمك فيليه باستا","Fillet Mare",55,"شرائح سمك فيليه مع الثوم والزبدة وصوص الصلصة الخاصة مع مكرونة الإسباغيتي."]]},
-{id:"spicy",title:"الباستا المميزة والحارة",items:[
-["بيني أرابياتا باستا","Penne Arrabbiata",35,"تسبيكة الصوص الأحمر مع قطع الفلفل الحار والزيتون، تأتي بمكرونة البيني."],
-["بيستو كريم باستا","Pesto Cream",58,"صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني."],
-["نودلز كوري","Korean Noodles",35,"مكرونة النودلز الكورية والدجاج المتبل والفلفل الألوان مع الصوص الحار والسمسم."]]}
-];
-let cur=0,timer;const $=id=>document.getElementById(id);const dots=$("dots");
-dishes.forEach((d,i)=>{const b=document.createElement("button");b.className="dot";b.setAttribute("aria-label",d.name);b.onclick=()=>render(i);dots.appendChild(b)});
-function render(i,animate=true){
- cur=(i+dishes.length)%dishes.length;const d=dishes[cur];
- const apply=()=>{
-  $("stage").style.background=d.bg;$("giant").textContent=d.giant;
-  $("mainImg").src=d.img;$("mainImg").alt=d.name;
-  $("prevImg").src=dishes[(cur-1+dishes.length)%dishes.length].img;
-  $("nextImg").src=dishes[(cur+1)%dishes.length].img;
-  $("kicker").textContent=String(cur+1).padStart(2,"0")+" / 06 — عالم التوقيع";
-  $("dishName").textContent=d.name;$("dishDesc").textContent=d.desc;
-  $("dishPrice").textContent=d.price+" د.ل";
-  $("chip1").textContent=d.chips[0];$("chip2").textContent=d.chips[1];$("chip3").textContent=d.chips[2];
-  $("orderBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+d.name+" ("+d.price+" د.ل)");
-  [...dots.children].forEach((el,j)=>el.classList.toggle("on",j===cur));
- };
- if(animate&&window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  gsap.to("#plate",{rotation:-8,x:-60,opacity:0,duration:.35,ease:"power2.in",onComplete(){apply();
-   gsap.fromTo("#plate",{rotation:8,x:60,opacity:0,scale:.92},{rotation:0,x:0,opacity:1,scale:1,duration:.7,ease:"power3.out"});
-   gsap.fromTo("#giant",{y:40,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out"});
-   gsap.fromTo(".info",{y:24,opacity:0},{y:0,opacity:1,duration:.6,delay:.1});
-   gsap.fromTo(".chip",{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,stagger:.08,delay:.25,ease:"back.out(2)"});
-  }});
- }else apply();
- clearInterval(timer);timer=setInterval(()=>render(cur+1),4200);
-}
-$("nextBtn").onclick=()=>render(cur+1);$("prevBtn").onclick=()=>render(cur-1);
-let sx=null;
-$("stage").addEventListener("pointerdown",e=>sx=e.clientX);
-$("stage").addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>45)render(cur+(dx<0?1:-1));sx=null});
-addEventListener("keydown",e=>{if(e.key==="ArrowLeft")render(cur+1);if(e.key==="ArrowRight")render(cur-1)});
-render(0,false);
-if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
- gsap.fromTo("#plate",{scale:.85,rotation:-6,opacity:0},{scale:1,rotation:0,opacity:1,duration:1,ease:"power3.out"});
- gsap.to("#plate",{y:-10,duration:2.2,yoyo:true,repeat:-1,ease:"sine.inOut"});
-}
-const sec=$("sections");
-function drawMenu(q=""){
- sec.innerHTML="";
- menu.forEach(s=>{
-  const items=s.items.filter(it=>!q||(it[0]+it[1]+it[3]).includes(q));
-  if(!items.length)return;
-  const h=document.createElement("h2");h.id=s.id;h.textContent=s.title;sec.appendChild(h);
-  items.forEach(it=>{
-   const div=document.createElement("div");div.className="item";
-   div.innerHTML="<div><h3>"+it[0]+" <span>"+it[1]+"</span></h3><p>"+it[3]+"</p></div>"+
-   '<div class="p">'+it[2]+' د.ل<a target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+it[0]+" ("+it[2]+" د.ل)")+'">اطلب</a></div>';
-   sec.appendChild(div);
-  });
+const dishes=[{"name": "ألفريدو باستا", "latin": "Alfredo", "price": 50, "img": "assets/alfredo.jpg", "accent": "#b4552d", "desc": "مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.", "ings": [["كريمة", "assets/ing-cream.jpg"], ["جبن", "assets/ing-parmesan.jpg"], ["دجاج متبل", "assets/ing-chicken.jpg"], ["مشروم طبيعي", "assets/ing-mushroom.jpg"], ["مكرونة", "assets/ing-fettuccine.jpg"]]}, {"name": "بولونيز باستا", "latin": "Bolognese", "price": 45, "img": "assets/bolognese.jpg", "accent": "#6d1f2c", "desc": "صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي.", "ings": [["لحم مفروم", "assets/ing-meat.jpg"], ["جبن", "assets/ing-parmesan.jpg"], ["إسباغيتي", "assets/ing-spaghetti.jpg"], ["صوص بولونيز", "assets/ing-tomato.jpg"]]}, {"name": "فولكانو ماري باستا", "latin": "Volcano Mare", "price": 88, "img": "assets/seafood.jpg", "accent": "#556b2f", "desc": "مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني.", "ings": [["سلمون", "assets/ing-salmon.jpg"], ["جمبري متبل", "assets/ing-shrimp.jpg"], ["أورنج صوص", "assets/ing-tomato.jpg"], ["فوتوتشيني", "assets/ing-fettuccine.jpg"]]}, {"name": "بيستو كريم باستا", "latin": "Pesto Cream", "price": 58, "img": "assets/pesto.jpg", "accent": "#3f5226", "desc": "صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني.", "ings": [["ريحان", "assets/ing-basil.jpg"], ["كريمة", "assets/ing-cream.jpg"], ["جبن", "assets/ing-parmesan.jpg"], ["دجاج متبل", "assets/ing-chicken.jpg"], ["بيني", "assets/ing-penne.jpg"]]}, {"name": "لازانيا مفروم", "latin": "Meat Lasagna", "price": 45, "img": "assets/lasagna.jpg", "accent": "#8a4b1f", "desc": "تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن.", "ings": [["شرائح لازانيا", "assets/ing-lasagna.jpg"], ["مفروم بولونيز", "assets/ing-meat.jpg"], ["كريمة", "assets/ing-cream.jpg"], ["جبن الفرن", "assets/ing-parmesan.jpg"]]}, {"name": "ماك آند تشيز", "latin": "Mac & Cheese", "price": 57, "img": "assets/maccheese.jpg", "accent": "#b08d57", "desc": "مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة.", "ings": [["مكس أجبان", "assets/ing-parmesan.jpg"], ["زبدة", "assets/ing-butter.jpg"], ["دجاج مقلي", "assets/ing-chicken.jpg"], ["مكرونة حلزونية", "assets/ing-penne.jpg"]]}];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced)document.body.classList.add("reduced");
+const $=id=>document.getElementById(id);
+/* marquee */
+const names=dishes.map(d=>d.name).concat(["نجرسكو","بيني أرابياتا","لازانيا سي فود","نودلز كوري"]);
+$("mq").innerHTML=(names.map(n=>"<span>"+n+"</span><i>✦</i>").join("")).repeat(2);
+/* dish list */
+let cur=0,busy=false;
+dishes.forEach((d,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML=d.name+"<small dir='ltr'>"+d.latin+"</small>";
+ b.onclick=()=>show(i);
+ $("dishList").appendChild(b);
+});
+/* orbit positions % of scene, depth scale */
+const ORBIT=[[.5,.07,1.0],[.85,.24,.88],[.88,.6,1.05],[.64,.86,.82],[.2,.85,.95],[.02,.55,.9],[.06,.14,1.08]];
+function buildIngs(d){
+ const box=$("ings");box.innerHTML="";
+ d.ings.forEach((ing,i)=>{
+  const [x,y,s]=ORBIT[i%ORBIT.length];
+  const el=document.createElement("div");el.className="ing";
+  el.style.left=`calc(${x*100}% - 10.5%)`;el.style.top=`calc(${y*100}% - 10%)`;
+  el.style.width=(21*s)+"%";el.dataset.depth=s;
+  el.innerHTML=`<div class="medal"><img src="${ing[1]}" alt="${ing[0]}" loading="lazy" onerror="this.closest('.ing').style.display='none'"></div><label>${ing[0]}</label>`;
+  box.appendChild(el);
  });
- if(!sec.children.length)sec.innerHTML="<p>لا توجد نتائج مطابقة.</p>";
 }
-drawMenu();
-$("search").addEventListener("input",e=>drawMenu(e.target.value.trim()));
+function applyDish(d,i){
+ $("giant").textContent=d.latin;
+ $("plateImg").src=d.img;$("plateImg").alt=d.name;
+ $("dishNum").textContent=String(i+1).padStart(2,"0")+" — 06";
+ $("dishName").textContent=d.name;$("dishLatin").textContent=d.latin;
+ $("dishDesc").textContent=d.desc;
+ $("ingList").innerHTML=d.ings.map(x=>"<span>"+x[0]+"</span>").join("");
+ $("dishPrice").innerHTML=d.price+" <small>د.ل</small>";
+ $("dishOrder").href="https://wa.me/"+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+d.name+" ("+d.price+" د.ل)");
+ [...$("dishList").children].forEach((el,j)=>el.classList.toggle("on",j===i));
+ buildIngs(d);
+}
+function assemble(){
+ if(!window.gsap||reduced)return;
+ gsap.fromTo("#plateWrap",{scale:.82,rotation:-7,opacity:0},{scale:1,rotation:0,opacity:1,duration:.9,ease:"power3.out"});
+ gsap.fromTo("#giant",{y:50,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out"});
+ document.querySelectorAll(".ing").forEach((el,i)=>{
+  gsap.fromTo(el,{x:(i%2?1:-1)*120,y:-90,scale:.4,opacity:0,rotation:(i%2?1:-1)*24},
+   {x:0,y:0,scale:1,opacity:1,rotation:0,duration:.85,delay:.12+i*.09,ease:"back.out(1.6)",
+    onComplete:()=>floatIng(el,i)});
+ });
+ gsap.fromTo("#dishInfo > *",{y:22,opacity:0},{y:0,opacity:1,duration:.55,stagger:.06,ease:"power2.out"});
+}
+function floatIng(el,i){
+ if(reduced)return;
+ gsap.to(el,{y:"+="+(8+ (i%3)*4),rotation:(i%2?2:-2),duration:2.4+i*.35,yoyo:true,repeat:-1,ease:"sine.inOut"});
+}
+function show(i){
+ i=(i+dishes.length)%dishes.length;
+ if(busy||i===cur&&$("ings").children.length)return;
+ cur=i;
+ if(!window.gsap||reduced){applyDish(dishes[i],i);return}
+ busy=true;
+ const tl=gsap.timeline({onComplete:()=>busy=false});
+ tl.to(".ing",{x:(k)=> (k%2?1:-1)*140,y:-70,opacity:0,scale:.5,duration:.4,stagger:.04,ease:"power2.in"},0)
+   .to("#plateWrap",{scale:.86,rotation:6,opacity:0,duration:.42,ease:"power2.in"},0)
+   .to("#giant",{y:-40,opacity:0,duration:.35},0)
+   .add(()=>{applyDish(dishes[i],i);assemble()});
+}
+applyDish(dishes[0],0);
+$("nextBtn").onclick=()=>show(cur+1);
+$("prevBtn").onclick=()=>show(cur-1);
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
+let sx=null;const scene=$("scene");
+scene.addEventListener("pointerdown",e=>sx=e.clientX);
+scene.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null});
+/* pointer parallax depth */
+if(window.gsap&&!reduced&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+ scene.addEventListener("pointermove",e=>{
+  const r=scene.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+  gsap.to("#plateWrap",{rotationY:px*10,rotationX:-py*10,x:px*14,y:py*14,duration:.6,ease:"power2.out"});
+  document.querySelectorAll(".ing").forEach(el=>{
+   const d=parseFloat(el.dataset.depth||1);
+   gsap.to(el,{x:px*34*d,duration:.7,ease:"power2.out",overwrite:"auto"});
+  });
+  gsap.to("#giant",{x:px*-24,duration:.8,ease:"power2.out"});
+ });
+}
+/* scroll storytelling */
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.fromTo("#heroImg",{scale:1.22,y:-30},{scale:1.05,y:30,ease:"none",
+  scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.utils.toArray(".reveal").forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",
+   scrollTrigger:{trigger:el,start:"top 86%"}});
+ });
+ ScrollTrigger.create({trigger:"#signature",start:"top 62%",once:true,onEnter:assemble});
+ gsap.utils.toArray(".chapter-head img").forEach(img=>{
+  gsap.fromTo(img,{y:-14},{y:14,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:true}});
+ });
+ gsap.utils.toArray(".row").forEach(row=>{
+  gsap.fromTo(row,{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:"power2.out",
+   scrollTrigger:{trigger:row,start:"top 94%"}});
+ });
+}else{document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"})}
+/* search */
+$("search").addEventListener("input",e=>{
+ const q=e.target.value.trim();let any=false;
+ document.querySelectorAll(".chapter").forEach(ch=>{
+  let vis=0;
+  ch.querySelectorAll(".row").forEach(r=>{
+   const hit=!q||r.dataset.search.includes(q);
+   r.style.display=hit?"":"none";if(hit)vis++;
+  });
+  ch.style.display=vis?"":"none";if(vis)any=true;
+ });
+ $("noResults").style.display=any?"none":"block";
+});
 </script>
 </body></html>
