@@ -4,10 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ماكرينا Macarina — ما تقولش مكرونة... قول ماكرينا</title>
 <meta name="description" content="ماكرينا: باستا إيطالية بلمسة عصرية. أطباق توقيع بمكوناتها، منيو كامل وطلب واتساب.">
+<link rel="canonical" href="https://wajha-ly.github.io/macarina-demo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23241611'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='64' font-weight='700' fill='%23f3ead9' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="ماكرينا Macarina — ما تقولش مكرونة... قول ماكرينا">
+<meta property="og:description" content="باستا إيطالية بلمسة عصرية. أطباق توقيع بمكوناتها، منيو كامل وطلب واتساب.">
+<meta property="og:url" content="https://wajha-ly.github.io/macarina-demo/">
+<meta property="og:image" content="https://wajha-ly.github.io/macarina-demo/assets/hero.jpg">
+<meta property="og:locale" content="ar_LY">
+<meta property="og:site_name" content="Macarina">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ماكرينا Macarina">
+<meta name="twitter:description" content="ما تقولش مكرونة... قول ماكرينا">
+<meta name="twitter:image" content="https://wajha-ly.github.io/macarina-demo/assets/hero.jpg">
+<!-- Schema: Facebook page, hours, address and free delivery checked against public page posts -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Macarina","alternateName":"ماكرينا",
+"description":"باستا إيطالية بلمسة عصرية. أطباق توقيع بمكوناتها، منيو كامل وطلب واتساب.",
+"url":"https://wajha-ly.github.io/macarina-demo/",
+"image":"https://wajha-ly.github.io/macarina-demo/assets/hero.jpg",
+"telephone":"+218935885887","servesCuisine":["Italian","Pasta","Seafood"],
+"currenciesAccepted":"LYD","sameAs":["https://www.facebook.com/profile.php?id=61576710000099"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:30","closes":"05:00"}],"hasMenu":"https://wajha-ly.github.io/macarina-demo/#menu"}
+</script>
+
 <style>
 :root{--ivory:#f3ead9;--cream:#faf5ea;--espresso:#241611;--espresso2:#170e0a;--olive:#556b2f;--olive-d:#3f5226;--burgundy:#6d1f2c;--terra:#b4552d;--gold:#b08d57;--ink:#2b1d14}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+body{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 img{display:block;max-width:100%}
 .latin{font-family:Georgia,"Times New Roman",serif;font-style:italic}
@@ -122,14 +145,70 @@ footer a{font-weight:800}
 .reveal{opacity:0;transform:translateY(36px)}
 .no-js .reveal,.reduced .reveal{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+/* ===== v3 additions ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-100px;inset-inline-start:16px;z-index:120;background:var(--espresso);color:var(--cream);padding:10px 20px;border-radius:0 0 8px 8px;font-weight:800}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+nav a{padding:4px 0;position:relative}
+nav a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.call{transition:background .2s,color .2s}
+.call:hover{background:var(--espresso);color:var(--cream)}
+.menu-toggle{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;gap:5px;padding:0 8px}
+.menu-toggle span{display:block;height:2px;background:var(--espresso);border-radius:2px;transition:transform .25s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);z-index:59;background:var(--cream);padding:88px 24px 24px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .3s ease;box-shadow:-8px 0 30px rgba(0,0,0,.22);overflow-y:auto}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{padding:14px 8px;font-size:19px;font-weight:700;border-bottom:1px solid #e2d5ba;color:var(--espresso)}
+.mobile-nav .mobile-call{margin-top:16px;background:var(--espresso);color:var(--cream);text-align:center;border-radius:999px;padding:14px;border:0}
+.mobile-backdrop{position:fixed;inset:0;background:rgba(20,10,5,.55);z-index:58;opacity:0;pointer-events:none;transition:opacity .25s}
+.mobile-backdrop.show{opacity:1;pointer-events:auto}
+@media(max-width:700px){.menu-toggle{display:flex}}
+.hero-img{background:linear-gradient(135deg,#8a5a3c,#3a2417)}
+.btn{transition:transform .16s,background .2s,color .2s}
+.btn-dark:hover{background:var(--espresso2)}
+.btn-line:hover{background:var(--espresso);color:var(--cream)}
+.dish-list button:hover{color:var(--cream)}
+.btn-gold{transition:background .2s,transform .16s}
+.btn-gold:hover{background:#c9a674}
+.stage-nav button:active{transform:scale(.94)}
+.cat-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cat-chips button{padding:8px 18px;border-radius:999px;border:1px solid #c9b68f;background:#fff;color:var(--espresso);font-weight:700;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.cat-chips button.on{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.row-order:hover{background:var(--olive)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;max-width:900px;margin:0 auto 30px;text-align:center}
+.contact-item{background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:18px 12px}
+.contact-item strong{display:block;color:var(--gold);font-size:13px;font-weight:800;margin-bottom:6px}
+.contact-item a,.contact-item span{display:block;font-weight:700;font-size:16px;color:var(--cream)}
+.contact-item .source-note{color:#c8b89a;font-size:12.5px;font-weight:700}
+.footer-fine{color:#c8b89a;font-size:14px}
+.wa-float{bottom:18px;transition:transform .16s,background .2s}
+.wa-float:hover{background:#188b45}
+.to-top{position:fixed;bottom:84px;inset-inline-end:18px;z-index:58;width:48px;height:48px;border-radius:50%;background:var(--espresso);color:var(--cream);font-size:22px;display:none;place-items:center;box-shadow:0 12px 26px #0005}
+.to-top.show{display:grid}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
 <header>
  <div class="brand" dir="ltr"><b>M</b>acar<i>i</i>na</div>
- <nav><a href="#signature">أطباق التوقيع</a><a href="#story">حكايتنا</a><a href="#menu">المنيو</a><a href="#contact">تواصل</a></nav>
- <a class="call" href="tel:+218935885887">0935885887</a>
+ <nav aria-label="التنقل الرئيسي"><a href="#signature">أطباق التوقيع</a><a href="#story">حكايتنا</a><a href="#menu">المنيو</a><a href="#contact">تواصل</a></nav>
+ <div style="display:flex;align-items:center;gap:10px">
+  <a class="call" href="tel:+218935885887">0935885887</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+ </div>
 </header>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال" aria-hidden="true">
+ <a href="#signature">أطباق التوقيع</a><a href="#story">حكايتنا</a><a href="#menu">المنيو</a><a href="#contact">تواصل</a>
+ <a class="mobile-call" href="tel:+218935885887">اتصل: 0935885887</a>
+</nav>
+<main id="main">
 
 <section class="hero">
  <div class="hero-copy">
@@ -160,7 +239,7 @@ footer a{font-weight:800}
    <div class="plate-wrap" id="plateWrap"><div class="plate"><img id="plateImg" src="assets/alfredo.jpg" alt="ألفريدو باستا"></div><div class="plate-shadow"></div></div>
    <div id="ings"></div>
   </div>
-  <div class="dish-info" id="dishInfo">
+  <div class="dish-info" id="dishInfo" role="tabpanel" aria-label="تفاصيل الطبق">
    <div class="num" id="dishNum">01 — 06</div>
    <h3 id="dishName">ألفريدو باستا</h3>
    <div class="latin-name" id="dishLatin" dir="ltr">Alfredo</div>
@@ -171,8 +250,8 @@ footer a{font-weight:800}
   </div>
  </div>
  <div class="stage-nav">
-  <button id="prevBtn" aria-label="الطبق السابق">›</button>
-  <button id="nextBtn" aria-label="الطبق التالي">‹</button>
+  <button id="prevBtn" type="button" aria-label="الطبق السابق">›</button>
+  <button id="nextBtn" type="button" aria-label="الطبق التالي">‹</button>
  </div>
 </section>
 
@@ -192,6 +271,13 @@ footer a{font-weight:800}
  <div class="menu-head">
   <h2>المنيو الكامل</h2>
   <input class="search" id="search" type="search" placeholder="ابحث عن طبق أو مكون..." aria-label="بحث في المنيو">
+ </div>
+ <div class="cat-chips" id="catChips" role="navigation" aria-label="تصنيفات المنيو">
+  <button type="button" data-target="all" class="on">الكل</button>
+  <button type="button" data-target="chicken">الدجاج والأجبان</button>
+  <button type="button" data-target="meat">اللحوم الإيطالية</button>
+  <button type="button" data-target="seafood">فواكه البحر</button>
+  <button type="button" data-target="spicy">المميزة والحارة</button>
  </div>
  <div id="chapters"><div class="chapter" id="chicken">
       <div class="chapter-head"><div><div class="chapter-latin" dir="ltr">Pollo e Formaggio</div><h2>باستا الدجاج والأجبان</h2></div>
@@ -273,9 +359,20 @@ footer a{font-weight:800}
  <img src="assets/logo.jpg" alt="شعار ماكرينا" loading="lazy">
  <h2>يسعدنا دائمًا خدمتكم وزيارتكم</h2>
  <div class="slogan">«ما تقولش مكرونة... قول ماكرينا»</div>
- <p><a href="tel:+218935885887">0935885887</a> · فيسبوك: macarina restaurant</p>
+ <div class="contact-grid">
+  <div class="contact-item"><strong>اتصل</strong><a href="tel:+218935885887">0935885887</a></div>
+  <div class="contact-item"><strong>واتساب</strong><a href="https://wa.me/218935885887" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+  <div class="contact-item"><strong>فيسبوك</strong><a href="https://www.facebook.com/profile.php?id=61576710000099" target="_blank" rel="noopener">مطعم مكارينا Macarina Restaurant</a></div>
+  <div class="contact-item"><strong>ساعات العمل</strong><span>يوميًا · 12:30 ظهرًا — 5:00 فجرًا</span><span class="source-note">من منشورات/تقييمات الصفحة العامة</span></div>
+  <div class="contact-item"><strong>العنوان</strong><span>أرض بن علي، شارع المطاعم قرب الساعة، بنغازي</span><span class="source-note">من تقييمات الصفحة العامة</span></div>
+  <div class="contact-item"><strong>التوصيل</strong><span>توصيل مجاني يوميًا حتى 5 فجرًا</span><span class="source-note">من فيديو المطعم على الصفحة</span></div>
+ </div>
+ <p class="footer-fine">صور الأطباق والمكونات توضيحية. الأسعار من قائمة ماكرينا الرسمية.</p>
  <p style="opacity:.65;margin-top:18px;font-size:14px">نموذج تجريبي من واجهة WAJHA</p>
 </footer>
+</main>
+<button class="to-top" id="toTop" type="button" aria-label="العودة للأعلى">↑</button>
+<div id="live" class="sr-only" aria-live="polite"></div>
 <a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب ماكرينا</a>
 
 <script src="assets/gsap.min.js"></script>
@@ -293,6 +390,10 @@ $("mq").innerHTML=(names.map(n=>"<span>"+n+"</span><i>✦</i>").join("")).repeat
 let cur=0,busy=false;
 dishes.forEach((d,i)=>{
  const b=document.createElement("button");
+ b.type="button";b.setAttribute("role","tab");
+ b.setAttribute("aria-selected",i===0?"true":"false");
+ b.setAttribute("aria-controls","dishInfo");
+ b.setAttribute("tabindex",i===0?"0":"-1");
  b.innerHTML=d.name+"<small dir='ltr'>"+d.latin+"</small>";
  b.onclick=()=>show(i);
  $("dishList").appendChild(b);
@@ -319,8 +420,12 @@ function applyDish(d,i){
  $("ingList").innerHTML=d.ings.map(x=>"<span>"+x[0]+"</span>").join("");
  $("dishPrice").innerHTML=d.price+" <small>د.ل</small>";
  $("dishOrder").href="https://wa.me/"+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+d.name+" ("+d.price+" د.ل)");
- [...$("dishList").children].forEach((el,j)=>el.classList.toggle("on",j===i));
+ [...$("dishList").children].forEach((el,j)=>{
+  const active=j===i;el.classList.toggle("on",active);
+  el.setAttribute("aria-selected",active?"true":"false");
+  el.setAttribute("tabindex",active?"0":"-1");});
  buildIngs(d);
+ $("live").textContent="الطبق الحالي: "+d.name+" — السعر "+d.price+" دينار ليبي";
 }
 function assemble(){
  if(!window.gsap||reduced)return;
@@ -352,7 +457,10 @@ function show(i){
 applyDish(dishes[0],0);
 $("nextBtn").onclick=()=>show(cur+1);
 $("prevBtn").onclick=()=>show(cur-1);
-addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
+addEventListener("keydown",e=>{
+ const t=e.target.tagName;
+ if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||e.target.isContentEditable)return;
+ if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
 let sx=null;const scene=$("scene");
 scene.addEventListener("pointerdown",e=>sx=e.clientX);
 scene.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null});
@@ -389,16 +497,44 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 }else{document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"})}
 /* search */
 $("search").addEventListener("input",e=>{
- const q=e.target.value.trim();let any=false;
+ const q=e.target.value.trim().toLowerCase();let any=false;
  document.querySelectorAll(".chapter").forEach(ch=>{
   let vis=0;
   ch.querySelectorAll(".row").forEach(r=>{
-   const hit=!q||r.dataset.search.includes(q);
+   const hit=!q||(r.dataset.search||"").toLowerCase().includes(q);
    r.style.display=hit?"":"none";if(hit)vis++;
   });
   ch.style.display=vis?"":"none";if(vis)any=true;
  });
  $("noResults").style.display=any?"none":"block";
 });
+
+/* ===== v3: mobile drawer ===== */
+const menuToggle=$("menuToggle"),mobileNav=$("mobileNav"),mobileBackdrop=$("mobileBackdrop");
+function setMenu(open){
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.setAttribute("aria-label",open?"إغلاق القائمة":"فتح القائمة");
+ mobileNav.classList.toggle("open",open);
+ mobileNav.setAttribute("aria-hidden",String(!open));
+ mobileBackdrop.classList.toggle("show",open);
+ document.body.style.overflow=open?"hidden":"";}
+menuToggle.addEventListener("click",()=>setMenu(menuToggle.getAttribute("aria-expanded")!=="true"));
+mobileBackdrop.addEventListener("click",()=>setMenu(false));
+mobileNav.addEventListener("click",e=>{if(e.target.tagName==="A")setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+/* ===== v3: category chips ===== */
+$("catChips").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-target]");if(!btn)return;
+ [...$("catChips").children].forEach(b=>b.classList.toggle("on",b===btn));
+ if($("search").value){$("search").value="";$("search").dispatchEvent(new Event("input"))}
+ const t=btn.dataset.target;
+ if(t==="all"){$("menu").scrollIntoView({behavior:"smooth"});return}
+ const ch=document.getElementById(t);
+ if(ch)window.scrollTo({top:ch.getBoundingClientRect().top+window.scrollY-80,behavior:"smooth"});});
+/* ===== v3: back to top ===== */
+const toTop=$("toTop");let raf=false;
+addEventListener("scroll",()=>{if(raf)return;raf=true;
+ requestAnimationFrame(()=>{toTop.classList.toggle("show",window.scrollY>500);raf=false})},{passive:true});
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 </script>
 </body></html>
