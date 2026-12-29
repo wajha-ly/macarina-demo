@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماكرينا Macarina — ما تقولش مكرونة... قول ماكرينا</title>
+<meta name="description" content="نموذج موقع تجريبي لمطعم ماكرينا من واجهة: باستا إيطالية بلمسة عصرية، منيو كامل وطلب واتساب.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0c0d0e;color:#f5efe6;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#000c,transparent)}
+.brand{font-size:26px;font-weight:800}.brand b{color:#e63946}.brand i{color:#3ddc84;font-style:normal}
+nav{display:flex;gap:18px;font-size:14px}nav a{opacity:.85}
+.call{background:#e63946;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700}
+.stage{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:90px 16px 70px;transition:background 1s;overflow:hidden}
+.giant{position:absolute;top:13%;inset-inline:0;text-align:center;font-size:clamp(64px,17vw,190px);font-weight:900;line-height:1.15;color:#ffffff22;white-space:nowrap;pointer-events:none}
+.platter{position:relative;width:min(88vw,620px);aspect-ratio:1.55;margin-top:6vh}
+.platter:before{content:"";position:absolute;inset:12% -6%;background:#111;border:1px solid #ffffff33;border-radius:50%;box-shadow:0 40px 80px #000a}
+.plate{position:absolute;inset:0;margin:auto;width:62%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #16181a;box-shadow:0 30px 60px #000c;z-index:2}
+.plate img{width:100%;height:100%;object-fit:cover}
+.side{position:absolute;top:22%;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid #16181a;opacity:.75;z-index:1}
+.side img{width:100%;height:100%;object-fit:cover}.side.r{inset-inline-start:-4%}.side.l{inset-inline-end:-4%}
+.chip{position:absolute;z-index:3;background:#000a;border:1px solid #ffffff44;padding:4px 12px;border-radius:999px;font-size:13px}
+.info{text-align:center;z-index:3;max-width:640px}
+.kicker{color:#ffd9a0;font-size:14px}.info h1{font-size:clamp(34px,8vw,58px);line-height:1.3}
+.info p{opacity:.9}.price{font-size:34px;font-weight:900;color:#fff}
+.order{display:inline-block;background:#fff;color:#111;font-weight:800;padding:12px 30px;border-radius:6px;margin-top:10px}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;z-index:3}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff66;background:#0006;color:#fff;font-size:20px}
+.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff55;padding:0}.dot.on{background:#fff;transform:scale(1.35)}
+.hint{font-size:13px;opacity:.75;margin-top:10px}
+section{padding:70px 18px;max-width:980px;margin:auto}
+h2{font-size:clamp(28px,6vw,42px);color:#ff5a66;border-bottom:2px solid #e63946;padding-bottom:10px;margin:34px 0 8px}
+.item{display:flex;justify-content:space-between;gap:16px;padding:16px 4px;border-bottom:1px dashed #ffffff2a;align-items:center}
+.item h3{font-size:20px}.item h3 span{color:#d8c9a3;font-size:15px;font-style:italic}
+.item p{opacity:.82;font-size:15px}.item .p{color:#ff5a66;font-weight:900;font-size:22px;white-space:nowrap;text-align:center}
+.item .p a{display:block;background:#25d366;color:#062b16;font-size:13px;padding:5px 14px;border-radius:999px;margin-top:6px;font-weight:800}
+.search{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #ffffff33;background:#16181a;color:#fff;font-size:17px;margin:18px 0}
+footer{text-align:center;padding:60px 18px;background:#08090a}
+footer img{width:min(320px,80vw);border-radius:14px}
+.wa{position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;background:#25d366;color:#062b16;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 12px 30px #000a}
+.note{font-size:13px;opacity:.65}
+@media(max-width:640px){nav{display:none}.giant{top:16%}.platter{margin-top:10vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header><div class="brand"><b>M</b>acar<i>i</i>na</div>
+<nav><a href="#menu">المنيو</a><a href="#chicken">الدجاج والأجبان</a><a href="#seafood">فواكه البحر</a><a href="#contact">تواصل</a></nav>
+<a class="call" href="tel:+218935885887">0935885887</a></header>
+<main class="stage" id="stage">
+<div class="giant" id="giant">ألفريدو</div>
+<div class="platter" id="platter">
+ <div class="side r"><img id="prevImg" alt=""></div>
+ <div class="side l"><img id="nextImg" alt=""></div>
+ <div class="plate" id="plate"><img id="mainImg" src="assets/alfredo.jpg" alt="طبق باستا مميز من ماكرينا" fetchpriority="high"></div>
+ <span class="chip" style="top:4%;inset-inline-start:6%" id="chip1">كريمة</span>
+ <span class="chip" style="bottom:8%;inset-inline-end:4%" id="chip2">دجاج متبل</span>
+ <span class="chip" style="top:38%;inset-inline-end:-2%" id="chip3">مشروم</span>
+</div>
+<div class="info">
+ <div class="kicker" id="kicker">01 / 06 — عالم التوقيع</div>
+ <h1 id="dishName">ألفريدو باستا</h1>
+ <p id="dishDesc">مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.</p>
+ <div class="price" id="dishPrice">50 د.ل</div>
+ <a class="order" id="orderBtn" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
+ <div class="controls">
+  <button class="arrow" id="prevBtn" aria-label="السابق">›</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="nextBtn" aria-label="التالي">‹</button>
+ </div>
+ <div class="hint">اسحب أو اضغط الأسهم لاستكشاف الأطباق الستة</div>
+</div>
+</main>
+<section id="menu">
+<h2>المنيو الكامل</h2>
+<p>ما تقولش مكرونة... قول ماكرينا. نكهات إيطالية أصيلة بلمسة عصرية مبتكرة تليق بذوقكم.</p>
+<input class="search" id="search" type="search" placeholder="ابحث عن طبق...">
+<div id="sections"></div>
+<p class="note">ملاحظة الجودة والطهي: جميع الوجبات تُطهى طازجة يوميًا وبأيدي أمهر الطهاة لضمان تجربة إيطالية لا تُنسى. صور الأطباق توضيحية.</p>
+</section>
+<footer id="contact">
+<img src="assets/logo.jpg" alt="شعار ماكرينا" loading="lazy">
+<h2 style="border:0;color:#fff">يسعدنا دائمًا خدمتكم وزيارتكم</h2>
+<p>«ما تقولش مكرونة... قول ماكرينا»</p>
+<p><a href="tel:+218935885887">0935885887</a> · فيسبوك: macarina restaurant</p>
+<p class="note">نموذج تجريبي من واجهة WAJHA — الأسعار والمنيو من قائمة المطعم الرسمية المرسلة.</p>
+</footer>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/218935885887?text=%D9%8A%D9%88%D9%85%20%D8%B7%D9%8A%D8%A8%20%D9%8A%D8%A7%20%D8%BA%D8%A7%D9%84%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب ماكرينا</a>
+<script src="assets/gsap.min.js"></script>
+<script>
+const WA="218935885887";
+const dishes=[
+{name:"ألفريدو باستا",giant:"ألفريدو",desc:"مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة.",price:50,img:"assets/alfredo.jpg",bg:"radial-gradient(circle at 50% 35%,#b33a2b,#5c1710 70%)",chips:["كريمة","دجاج متبل","مشروم"]},
+{name:"بولونيز باستا",giant:"بولونيز",desc:"صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي.",price:45,img:"assets/bolognese.jpg",bg:"radial-gradient(circle at 50% 35%,#8e1f3c,#3d0a1c 70%)",chips:["لحم مفروم","جبن","إسباغيتي"]},
+{name:"فولكانو ماري باستا",giant:"فولكانو",desc:"مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني.",price:88,img:"assets/seafood.jpg",bg:"radial-gradient(circle at 50% 35%,#274b5c,#0a1c26 70%)",chips:["سلمون","جمبري","أورنج صوص"]},
+{name:"بيستو كريم باستا",giant:"بيستو",desc:"صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني.",price:58,img:"assets/pesto.jpg",bg:"radial-gradient(circle at 50% 35%,#2e7d4f,#0f3520 70%)",chips:["ريحان","كريمة","بيني"]},
+{name:"لازانيا مفروم",giant:"لازانيا",desc:"تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن.",price:45,img:"assets/lasagna.jpg",bg:"radial-gradient(circle at 50% 35%,#c07a24,#573208 70%)",chips:["بولونيز","كريمة","جبن فرن"]},
+{name:"ماك آند تشيز",giant:"تشيز",desc:"مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة.",price:57,img:"assets/maccheese.jpg",bg:"radial-gradient(circle at 50% 35%,#d99a26,#6b4305 70%)",chips:["مكس أجبان","زبدة","دجاج مقلي"]}
+];
+const menu=[
+{id:"chicken",title:"باستا الدجاج والأجبان",items:[
+["كريمي لينجويني","Creamy Linguine",51,"مزيج كريمي مع مكرونة الفوتوتشيني، تُقدم مع شرائح الدجاج المقلي."],
+["ألفريدو باستا","Alfredo Pasta",50,"مزيج بين الكريمة والجبن مع دجاج متبل والمشروم الطبيعي والمكرونة."],
+["نجرسكو","Negresco",54,"خليط الدجاج المتبل مع صوص الكريمة والجبن بمكرونة الإسباغيتي، يُجمع بداخل الفرن."],
+["باستا سموكي تشيكن","Smoked Chicken",50,"مزيج بين قطع الدجاج المشوي والأورنج صوص المدخن بالجبن ومكرونة البيني."],
+["ماك آند تشيز","Mac & Cheese",57,"مكس أجبان والمكرونة مع الزبدة وقطع الدجاج المقلي مع مكرونة حلزونية صغيرة."]]},
+{id:"meat",title:"روائع اللحوم الإيطالية",items:[
+["بولونيز باستا","Bolognese",45,"صوص البولونيز الشهير باللحم المفروم مع الجبن والمكرونة الإسباغيتي."],
+["لازانيا مفروم","Meat Lasagna",45,"تجمع بين شرائح مكرونة اللازانيا مع مفروم البولونيز ومزيج الكريمة بالجبن بداخل الفرن."],
+["باستا اللحم المدخن","Smoked Beef",64,"مزيج بين الذوق الليبي والطريقة الإيطالية بين اللحم البقري الوطني والأورنج صوص المدخن بالجبن ومكرونة البيني."],
+["باستا كرات اللحم","Meatballs",55,"كرات اللحم المحشوة بجبن الموزاريلا مع مكرونة الإسباغيتي والريد صوص بطريقة عصرية."],
+["ببروني باستا","Pepperoni",55,"شرائح الببروني مطهية مع الأورنج صوص والجبن ومكرونة البيني."],
+["سوسيدج باستا","Sausage",52,"قطع المرقاز والفلفل الألوان مع مزيج الأورنج صوص والجبن ومكرونة البيني."]]},
+{id:"seafood",title:"فواكه البحر (Seafood)",items:[
+["لازانيا سي فود","Seafood Lasagna",70,"قطع فواكه البحر بداخل صوص الصلصة بتتبيلة خاصة مع شرائح اللازانيا وصوص الكريمي بالجبن بداخل الفرن."],
+["مكرونة فواكه البحر البيضاء","White Seafood",62,"مزيج بين قطع فواكه البحر المتبلة والكريمة بالجبن مع مكرونة الإسباغيتي."],
+["مكرونة فواكه البحر الحمراء","Red Seafood",54,"مزيج بين قطع فواكه البحر المتبلة والريد صوص بالجبن مع مكرونة الإسباغيتي."],
+["فواكه بحر مدخنة","Smoked Seafood",65,"مزيج بين قطع فواكه البحر المتبلة بالأورنج صوص المدخن مع الجبن ومكرونة الإسباغيتي."],
+["باستا شريمب سموكي","Smoked Shrimp",64,"الأورنج صوص المدخن بداخله 6 قطع جمبري فريش والجبن ومكرونة الفوتوتشيني."],
+["فولكانو ماري باستا","Volcano Mare",88,"مكس السلمون وقطع الجمبري المتبل مع مزيج الأورنج صوص ومكرونة الفوتوتشيني."],
+["سمك فيليه باستا","Fillet Mare",55,"شرائح سمك فيليه مع الثوم والزبدة وصوص الصلصة الخاصة مع مكرونة الإسباغيتي."]]},
+{id:"spicy",title:"الباستا المميزة والحارة",items:[
+["بيني أرابياتا باستا","Penne Arrabbiata",35,"تسبيكة الصوص الأحمر مع قطع الفلفل الحار والزيتون، تأتي بمكرونة البيني."],
+["بيستو كريم باستا","Pesto Cream",58,"صوص الريحان الخاص مع مزيج الكريمة والجبن والدجاج المتبل ومكرونة البيني."],
+["نودلز كوري","Korean Noodles",35,"مكرونة النودلز الكورية والدجاج المتبل والفلفل الألوان مع الصوص الحار والسمسم."]]}
+];
+let cur=0,timer;const $=id=>document.getElementById(id);const dots=$("dots");
+dishes.forEach((d,i)=>{const b=document.createElement("button");b.className="dot";b.setAttribute("aria-label",d.name);b.onclick=()=>render(i);dots.appendChild(b)});
+function render(i,animate=true){
+ cur=(i+dishes.length)%dishes.length;const d=dishes[cur];
+ const apply=()=>{
+  $("stage").style.background=d.bg;$("giant").textContent=d.giant;
+  $("mainImg").src=d.img;$("mainImg").alt=d.name;
+  $("prevImg").src=dishes[(cur-1+dishes.length)%dishes.length].img;
+  $("nextImg").src=dishes[(cur+1)%dishes.length].img;
+  $("kicker").textContent=String(cur+1).padStart(2,"0")+" / 06 — عالم التوقيع";
+  $("dishName").textContent=d.name;$("dishDesc").textContent=d.desc;
+  $("dishPrice").textContent=d.price+" د.ل";
+  $("chip1").textContent=d.chips[0];$("chip2").textContent=d.chips[1];$("chip3").textContent=d.chips[2];
+  $("orderBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+d.name+" ("+d.price+" د.ل)");
+  [...dots.children].forEach((el,j)=>el.classList.toggle("on",j===cur));
+ };
+ if(animate&&window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  gsap.to("#plate",{rotation:-8,x:-60,opacity:0,duration:.35,ease:"power2.in",onComplete(){apply();
+   gsap.fromTo("#plate",{rotation:8,x:60,opacity:0,scale:.92},{rotation:0,x:0,opacity:1,scale:1,duration:.7,ease:"power3.out"});
+   gsap.fromTo("#giant",{y:40,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out"});
+   gsap.fromTo(".info",{y:24,opacity:0},{y:0,opacity:1,duration:.6,delay:.1});
+   gsap.fromTo(".chip",{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,stagger:.08,delay:.25,ease:"back.out(2)"});
+  }});
+ }else apply();
+ clearInterval(timer);timer=setInterval(()=>render(cur+1),4200);
+}
+$("nextBtn").onclick=()=>render(cur+1);$("prevBtn").onclick=()=>render(cur-1);
+let sx=null;
+$("stage").addEventListener("pointerdown",e=>sx=e.clientX);
+$("stage").addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>45)render(cur+(dx<0?1:-1));sx=null});
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")render(cur+1);if(e.key==="ArrowRight")render(cur-1)});
+render(0,false);
+if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ gsap.fromTo("#plate",{scale:.85,rotation:-6,opacity:0},{scale:1,rotation:0,opacity:1,duration:1,ease:"power3.out"});
+ gsap.to("#plate",{y:-10,duration:2.2,yoyo:true,repeat:-1,ease:"sine.inOut"});
+}
+const sec=$("sections");
+function drawMenu(q=""){
+ sec.innerHTML="";
+ menu.forEach(s=>{
+  const items=s.items.filter(it=>!q||(it[0]+it[1]+it[3]).includes(q));
+  if(!items.length)return;
+  const h=document.createElement("h2");h.id=s.id;h.textContent=s.title;sec.appendChild(h);
+  items.forEach(it=>{
+   const div=document.createElement("div");div.className="item";
+   div.innerHTML="<div><h3>"+it[0]+" <span>"+it[1]+"</span></h3><p>"+it[3]+"</p></div>"+
+   '<div class="p">'+it[2]+' د.ل<a target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent("يوم طيب يا غالي، عاوز أطلب "+it[0]+" ("+it[2]+" د.ل)")+'">اطلب</a></div>';
+   sec.appendChild(div);
+  });
+ });
+ if(!sec.children.length)sec.innerHTML="<p>لا توجد نتائج مطابقة.</p>";
+}
+drawMenu();
+$("search").addEventListener("input",e=>drawMenu(e.target.value.trim()));
+</script>
+</body></html>
